@@ -127,12 +127,14 @@ def get_nf_data(root, len_lista):
     #print(root[0][0][13][0][8].tag)
     #print(root[0][0][13][0][8].text)
     #print(len_lista)
-    lista_nf_data.append(root[0][0][3 + len_lista][0][8].text)    #Valor da Nf <class 'str'>
+    lista_nf_data.append(root[0][0][3 + len_lista][0][14].text)    #Valor da Nf <class 'str'>
 
     if lista_nf_data[1] == 'MARCOS MASSATO YAMASAKI':
         lista_nf_data[1] = int(107)
-    if lista_nf_data[1] == 'KIKUMI YAMASAKI':
+    if lista_nf_data[1] == 'KIKUMI YAMASAKI' or lista_nf_data[1] == 'ESPOLIO DE KIKUMI YAMASAKI':
         lista_nf_data[1] = int(70)
+    if lista_nf_data[1] == 'RENATO JUNDI YAMASAKI':
+        lista_nf_data[1] = int(127)
     else: 'error'
 
     return lista_nf_data
@@ -177,13 +179,16 @@ def get_classificacao(root):
                 len_lista += 1
                 
             else: break
-            classif_ovo = classif_ovo[16:]
+            # classif_ovo = classif_ovo[16:] # 'OVO BRANCO TIPO '
+            classif_ovo = classif_ovo[11:] # 'OVO BRANCO '
             if classif_ovo == 'SUPER JUMBO':
                 classif_ovo = 'S-JUMBO'
             if classif_ovo == 'SUPER PEQUENO':
                 classif_ovo = 'INDUSTRIAL'
             if classif_ovo == 'TRINCADO - COOPERADO': 
                 classif_ovo = 'TRINCADO'
+            if classif_ovo == ' JUMBO': #apareceu um espaco antes do JUMBO
+                classif_ovo = 'JUMBO'
             lista_tipo_ovo.append(classif_ovo)
         except IndexError:
             #print('fim')
@@ -250,8 +255,12 @@ def get_racao(root):
             racao = racao[6:15]
             if racao == 'PRE-POSTU':
                 racao = 'PRE-POSTURA'
-            if racao == 'CRIA / 01':  #nao tinha xml com exemplo de como esta escrito a cria
+            if racao == 'CRIA / 03':  #xml com exemplo de como esta escrito a cria 'racao cria / 035'
                 racao = 'CRIA'
+            if racao == 'RECRIA  /':
+                racao = 'RECRIA'
+            if racao == 'MATURIDAD':
+                racao = 'MATURIDADE'
                 
             lista_tipo_racao.append(racao)
             #print(racao)
